@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"xmlns:th="http://www.thymeleaf.org">
+<head>
+        <meta charset="UTF-8">
+        <title>Books</title>
+    </head>
+<body>
+Books List
+<a href="/books">Show All Books</a>
+<a href="/books/add" >Add Book</a>
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Year</th>
+        <th>Genere</th>
+        <th>Category</th>
+
+    </tr>
+    <tr th:each="book : ${books}">
+        <td th:text="${book.id}"></td>
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.year}"></td>
+        <td th:text="${book.genere}"></td>
+        <td th:text="${book.category.name}"></td>
+        <td >
+            <span th:each="category :${book .categories}"
+                  th:text="${category.name} + '' "></span>
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>
+

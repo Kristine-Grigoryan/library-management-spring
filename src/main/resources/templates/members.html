@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"xmlns:th="http://www.thymeleaf.org">
+<head>
+        <meta charset="UTF-8">
+        <title>Members</title>
+    </head>
+<body>
+Members list
+<a href="/members">Show All Members</a>
+<a href="/members/add" >Add Member</a>
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>FullName</th>
+        <th>Email</th>
+        <th>Phone</th>
+
+
+    </tr>
+    <tr th:each="member : ${members}">
+        <td th:text="${member.id}"></td>
+        <td th:text="${member.fullName}"></td>
+        <td th:text="${member.email}"></td>
+        <td th:text="${member.phone}"></td>
+        <td><a th:href="@{/members/delete(id=${c.id})}">delete</a> </td>
+
+        <td>
+
+
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
